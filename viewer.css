@@ -1,0 +1,178 @@
+/* Photomosaic installation viewer (the .viewer component; used by index.html and viewer.html).
+   The only chrome is a control rail modelled on the room's black lighting track, with a
+   lamp-warm dot under whatever is switched on. */
+
+@font-face {
+  font-family: "Public Sans";
+  src: url("assets/fonts/PublicSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Public Sans";
+  src: url("assets/fonts/PublicSans-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  --plaster: #e6e0d4;      /* the room's wall colour, behind the frame */
+  --track: #0c0c0c;        /* lighting track */
+  --on-track: #f4f1ea;     /* text on the track */
+  --on-track-dim: rgba(244, 241, 234, 0.58);
+  --lamp: #ffd596;         /* lit floor-lamp shade */
+  --sky: #6aa2e8;          /* the courthouse sky, for keyboard focus */
+  --step: clamp(0.8125rem, 0.35vw + 0.74rem, 0.9375rem);
+}
+
+.viewer, .viewer * { box-sizing: border-box; }
+
+.viewer {
+  position: relative;
+  font: 400 var(--step)/1.2 "Public Sans", "Segoe UI", system-ui, sans-serif;
+  color: var(--on-track);
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--plaster);
+}
+
+.frame canvas,
+.frame .poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.poster { object-fit: cover; }
+.poster:not([src]) { visibility: hidden; }
+
+/* the still picture stands in until the live canvas has something to show */
+#stage { opacity: 0; transition: opacity 0.5s ease; }
+.viewer[data-state="live"] #stage { opacity: 1; }
+
+.notice {
+  position: absolute;
+  left: 50%;
+  top: 4%;
+  transform: translateX(-50%);
+  margin: 0;
+  max-width: min(34rem, 88%);
+  padding: 0.6em 0.9em;
+  background: var(--track);
+  color: var(--on-track);
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---- control rail ------------------------------------------------------ */
+.rail {
+  position: absolute;
+  left: 50%;
+  bottom: 3.6%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 1.9em;
+  padding: 0 1.15em;
+  background: var(--track);
+  border-radius: 2px;
+  white-space: nowrap;
+  box-shadow: 0 0.5em 1.4em rgba(40, 30, 15, 0.28);
+}
+
+.rail fieldset {
+  display: flex;
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.rail fieldset[hidden] { display: none; }
+.rail .options { display: flex; }
+
+.rail legend {
+  float: left;               /* lets the legend sit in the row with its options */
+  padding: 0 0.7em 0 0;
+  line-height: 2.9em;
+  color: var(--on-track-dim);
+}
+
+.rail label {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.rail input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rail span {
+  display: block;
+  padding: 0 0.7em;
+  line-height: 2.9em;
+  color: var(--on-track-dim);
+  transition: color 0.15s ease;
+}
+
+/* the lamp: a small light that hangs under the option that is on */
+.rail span::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0.42em;
+  width: 0.34em;
+  height: 0.34em;
+  margin-left: -0.17em;
+  border-radius: 50%;
+  background: var(--lamp);
+  box-shadow: 0 0 0.5em 0.12em rgba(255, 213, 150, 0.55);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.rail label:hover span { color: var(--on-track); }
+.rail input:checked + span { color: var(--on-track); font-weight: 600; }
+.rail input:checked + span::after { opacity: 1; }
+.rail input:focus-visible + span { outline: 2px solid var(--sky); outline-offset: -4px; }
+.rail input:disabled + span { color: rgba(244, 241, 234, 0.28); cursor: default; }
+
+/* keeps each option's width fixed whether or not it is bold */
+.rail span::before {
+  content: attr(data-text);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  font-weight: 600;
+  visibility: hidden;
+}
+
+.viewer[data-ui="off"] .rail { display: none; }
+
+/* frames too narrow for the rail in one line: it moves under the picture and stacks */
+@media (max-width: 70rem) {
+  .rail {
+    position: static;
+    transform: none;
+    flex-direction: column;
+    gap: 0;
+    padding: 0.2em 0.9em;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .rail legend { width: 5.2em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #stage, .rail span, .rail span::after { transition: none; }
+}

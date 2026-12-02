@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Bartow Forever: a proposal for the CRA Innovation Center</title>
+  <meta name="description" content="Bartow Forever is a permanent installation proposed by AIS for the new CRA Innovation Center: a portrait of Bartow made from thousands of photographs taken by the people who live here.">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="assets/fonts/PublicSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/PublicSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="viewer.css">
+  <link rel="stylesheet" href="proposal.css">
+</head>
+<body>
+  <header class="opening">
+    <h1>Bartow Forever</h1>
+    <div class="intro">
+      <p class="standfirst">A permanent installation for the new CRA Innovation Center, proposed by AIS: a portrait of Bartow made from thousands of photographs taken by the people who live here.</p>
+      <p class="cue">The picture below is live. Use the buttons underneath it to walk up to the wall.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="model" aria-label="Bartow Forever, live">
+      <div class="viewer" id="viewer" data-state="loading">
+        <div class="frame">
+          <img class="poster" id="poster" alt="A room with a large mosaic of the courthouse on the far wall, made of thousands of small photographs">
+          <canvas id="stage" aria-hidden="true"></canvas>
+          <video id="clip" src="assets/loop.mp4" muted loop playsinline preload="none" hidden></video>
+          <video id="camera" muted playsinline hidden></video>
+          <p class="notice" id="notice" role="status" hidden></p>
+        </div>
+
+        <form class="rail" id="rail" aria-labelledby="try-title">
+          <div class="try">
+            <h2 id="try-title">Try it yourself</h2>
+            <p>Use these buttons to walk up to the wall, to change what it shows and to change its shape. The picture above responds straight away.</p>
+          </div>
+          <fieldset>
+            <legend>1. Walk up to the wall</legend>
+            <div class="options">
+              <label><input type="radio" name="view" value="0" checked><span>Across the room</span></label>
+              <label><input type="radio" name="view" value="1"><span>A few steps away</span></label>
+              <label><input type="radio" name="view" value="2"><span>Up close</span></label>
+            </div>
+            <p class="hint">Choose each one in turn. As you get closer, the single picture becomes thousands of small photographs.</p>
+          </fieldset>
+          <fieldset>
+            <legend>2. Change the picture</legend>
+            <div class="options">
+              <label><input type="radio" name="show" value="still" checked><span>The courthouse</span></label>
+              <label><input type="radio" name="show" value="video"><span>Video</span></label>
+              <label><input type="radio" name="show" value="camera"><span>Your camera</span></label>
+            </div>
+            <p class="hint">Video and Your camera redraw a moving picture out of the same photographs. Your camera asks your permission first, and its picture never leaves your screen.</p>
+          </fieldset>
+          <fieldset class="wide" hidden>
+            <legend>3. Change its shape</legend>
+            <div class="options" id="shapes"></div>
+            <p class="hint">The same picture in a different outline. The piece is built from small screens, so it can take whichever shape suits its wall.</p>
+          </fieldset>
+        </form>
+      </div>
+    </section>
+
+    <section class="part">
+      <h2>One picture, made of thousands</h2>
+      <div class="body">
+        <p>From across the room, Bartow Forever is a single image: the courthouse, its columns and dome under a clear sky. Walk toward it and the image breaks into a grid. At the wall, every square of that grid turns out to be a photograph of its own.</p>
+        <p>Nothing is painted. Each photograph is placed where its own light and dark fall the right way for that part of the picture, so the courthouse is simply what the photographs add up to.</p>
+        <p>The piece is built from small screens, one for each photograph, and it has no frame. That leaves its outline open. It can be a set of soft, rounded blobs, a cluster of circles, a single disc, a shape whose edge scatters into loose screens, or a plain rectangle. Choose each one under <em>Change its shape</em> at the top of this page to compare them.</p>
+        <p>As shown here, each outline holds between 2,100 and 3,600 screens and fits a space about 13 feet across and 7 feet high. The final size and outline will be drawn to suit the wall in the Innovation Center.</p>
+      </div>
+    </section>
+
+    <section class="walk" aria-label="The piece from closer in">
+      <figure class="piece">
+        <img src="assets/shapes/blobs/wall_ref.jpg" width="1920" height="1080" loading="lazy" alt="The mosaic seen from a few steps away; the courthouse is still clear, the grid of photographs is now visible, and around its rounded outline small groups of screens sit apart on the wall">
+        <figcaption>
+          <strong>A few steps away</strong>
+          The picture holds, and the grid of photographs begins to show.
+        </figcaption>
+      </figure>
+      <figure class="piece">
+        <img src="assets/shapes/blobs/detail_ref.jpg" width="1920" height="1080" loading="lazy" alt="A close, angled view of the edge of the mosaic: rows of small square screens, each showing a photograph with its own subject, and a small group of them set apart from the rest">
+        <figcaption>
+          <strong>Up close</strong>
+          Every tile is a small screen showing one photograph, with its own subject and its own story.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="part">
+      <h2>Made from Bartow's own photographs</h2>
+      <div class="body">
+        <p>The photographs will come from the community. Anyone in Bartow can add to the piece by uploading pictures straight from their phone: family albums, parades, storefronts, the view from a front porch. Old prints and new snapshots sit side by side.</p>
+        <p>Every photograph that comes in finds a place on the wall. Over time, Bartow Forever becomes a living scrapbook of the town's memories, and a picture of Bartow made by the people of Bartow.</p>
+      </div>
+    </section>
+
+    <section class="route" aria-labelledby="route-title">
+      <h3 id="route-title">How a photograph gets from a phone to the wall</h3>
+      <ol class="steps">
+        <li>
+          <svg viewBox="0 0 160 110" aria-hidden="true">
+            <rect x="54" y="6" width="52" height="98" rx="8"/>
+            <path d="M74 15h12"/>
+            <rect class="lit" x="64" y="34" width="32" height="32"/>
+            <circle cx="87" cy="43" r="3"/>
+            <path d="M64 61l9-10 7 7 6-6 10 11"/>
+            <circle cx="80" cy="88" r="5"/>
+          </svg>
+          <strong>Choose a photograph</strong>
+          <p>On your phone: a new snapshot, or a picture of an old print from the family album.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 160 110" aria-hidden="true">
+            <rect x="46" y="26" width="64" height="50" transform="rotate(-9 78 51)"/>
+            <rect x="50" y="28" width="64" height="50" transform="rotate(6 82 53)"/>
+            <rect class="lit" x="48" y="32" width="64" height="50"/>
+            <circle cx="98" cy="45" r="4"/>
+            <path d="M48 74l16-17 12 11 10-9 26 23"/>
+          </svg>
+          <strong>Upload it</strong>
+          <p>Send it straight from your phone. It joins Bartow's collection, alongside everyone else's.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 160 110" aria-hidden="true">
+            <rect class="lit" x="88" y="47" width="16" height="16"/>
+            <rect x="24" y="15" width="112" height="80"/>
+            <path d="M40 15v80M56 15v80M72 15v80M88 15v80M104 15v80M120 15v80M24 31h112M24 47h112M24 63h112M24 79h112"/>
+          </svg>
+          <strong>It finds its place</strong>
+          <p>Each photograph is placed where its own light and colour fit the picture.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 160 110" aria-hidden="true">
+            <rect class="lit" x="90" y="34" width="10" height="10"/>
+            <path class="fine" d="M40 34v10M50 24v30M60 14v50M70 14v50M80 14v50M90 14v50M100 14v50M110 24v30M120 34v20M50 24h60M40 34h80M40 44h90M50 54h60"/>
+            <path d="M50 14h60v10h10v10h10v20h-20v10h-60v-10h-10v-10h-10v-10h10v-10h10z"/>
+            <path d="M10 44h10v10h-10zM20 14h10v10h-10zM140 24h10v10h-10zM130 64h10v10h-10z"/>
+            <rect x="44" y="84" width="72" height="9"/>
+            <path d="M8 103h144"/>
+          </svg>
+          <strong>It appears on the wall</strong>
+          <p>In the Innovation Center, as one tile of the courthouse and of every picture the wall shows after it.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="part">
+      <h2>A wall that shows the town, live</h2>
+      <div class="body">
+        <p>The picture does not have to stand still. The same photographs can rearrange themselves, tile by tile, to follow live video. The clip below shows it, and you can try it yourself at the top of this page: choose <em>Video</em>.</p>
+        <p>That lets the wall show the town as it is right now. It can carry a live view of Main Street or the Peace River, or a special event as it happens, each one drawn moment by moment from Bartow's own photographs.</p>
+        <p>It can also turn to face the room. Visitors who step in front of it see themselves, made out of their town. Choose <em>Your camera</em> at the top of the page to try it.</p>
+      </div>
+    </section>
+
+    <section class="walk">
+      <figure class="piece">
+        <video id="wall-clip" src="assets/wall_video.mp4" poster="assets/fig_video.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="The wall showing moving video of a busy street, redrawn tile by tile from the same photographs"></video>
+        <figcaption>
+          <strong>Live video</strong>
+          The wall following a street scene, redrawn tile by tile from the same photographs.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="part">
+      <h2>Designed and built by AIS</h2>
+      <div class="body">
+        <p>Our designers trained at Parsons and at NYU ITP, and we have strong relationships with large fabrication shops. That combination is how a piece of this scale gets designed with care, built well and installed to last.</p>
+        <p>Our work has been shown around the world:</p>
+        <ul class="places">
+          <li>New York City</li>
+          <li>Boston</li>
+          <li>Phoenix</li>
+          <li>Japan</li>
+          <li>Korea</li>
+          <li>New Zealand</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="closing">
+    <p>Bartow Forever is a proposal by AIS for the CRA Innovation Center in Bartow, Florida. The photographs shown on this page are by Unsplash contributors; the installation will be made from Bartow's own.</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+  <script type="module" src="proposal.js"></script>
+</body>
+</html>

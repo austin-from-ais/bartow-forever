@@ -1,0 +1,403 @@
+/* The proposal page. The page is treated as the gallery wall: plaster-coloured, with the
+   live picture and the stills hung on it and a wall label beside each still. Directly
+   under the live picture sits its control panel, in the black of the room's lighting
+   track, with the option that is on lit like a lamp. One typeface, Public Sans.
+   (viewer.css defines the colours and the picture itself.) */
+
+:root {
+  --ink: #1d1b17;
+  --ink-soft: #575145;
+  --rule: #c9c1b1;
+  --link: #24559a;
+  --measure: 36rem;
+  --edge: clamp(1.25rem, 5vw, 4.5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--plaster);
+  color: var(--ink);
+  font: 400 1.125rem/1.6 "Public Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+a { color: var(--link); }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+
+.opening,
+main > section,
+.closing {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: var(--edge);
+}
+
+/* ---- opening ----------------------------------------------------------- */
+.opening {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: end;
+  gap: 1.25rem 3rem;
+  padding-block: clamp(2rem, 4.5vw, 3.75rem) clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.intro { max-width: 29rem; justify-self: end; }
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.75rem, 6vw, 5.75rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+.standfirst {
+  margin: 0;
+  font-size: clamp(1.125rem, 1.4vw, 1.25rem);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.cue {
+  margin: 0.6em 0 0.2em;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* ---- the live picture and its control panel ----------------------------- */
+.model .viewer { box-shadow: 0 1.75rem 3.5rem -1.75rem rgba(60, 45, 20, 0.5); }
+
+.model .rail {
+  position: static;
+  transform: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  white-space: normal;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.model .try {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+  padding: 1.35rem clamp(1.25rem, 2.5vw, 2rem) 1.2rem;
+  border-bottom: 1px solid rgba(244, 241, 234, 0.16);
+}
+
+.model .try h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--lamp);
+}
+
+.model .try p {
+  margin: 0;
+  font-size: 1.0625rem;
+  color: var(--on-track);
+}
+
+.model .rail fieldset {
+  display: block;
+  padding: 1.35rem clamp(1.25rem, 2.5vw, 2rem) 1.6rem;
+}
+
+.model .rail fieldset[hidden] { display: none; }
+.model .rail fieldset + fieldset { border-left: 1px solid rgba(244, 241, 234, 0.16); }
+
+/* a set of options that takes a whole row of the panel */
+.model .rail fieldset.wide {
+  grid-column: 1 / -1;
+  border-left: 0;
+  border-top: 1px solid rgba(244, 241, 234, 0.16);
+}
+.model .rail fieldset.wide .hint { max-width: 44rem; }
+
+.model .rail legend {
+  float: left;                 /* makes the legend an ordinary block inside the padding */
+  width: 100%;
+  padding: 0;
+  margin: 0 0 0.85rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--on-track);
+}
+
+.model .options {
+  clear: both;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.model .rail span {
+  padding: 0.7em 1.05em;
+  border: 1px solid rgba(244, 241, 234, 0.42);
+  border-radius: 3px;
+  line-height: 1.2;
+  color: var(--on-track);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.model .rail span::after { display: none; }      /* the lamp dot; here the whole button lights */
+
+.model .rail label:hover span { border-color: var(--on-track); }
+
+.model .rail input:checked + span {
+  background: var(--lamp);
+  border-color: var(--lamp);
+  color: var(--ink);
+}
+
+.model .rail input:focus-visible + span { outline: 2px solid var(--sky); outline-offset: 3px; }
+
+.model .rail input:disabled + span {
+  border-color: rgba(244, 241, 234, 0.18);
+  color: rgba(244, 241, 234, 0.4);
+}
+
+.model .hint {
+  margin: 0.95rem 0 0;
+  max-width: 30rem;
+  font-size: 0.9375rem;
+  color: rgba(244, 241, 234, 0.72);
+  text-wrap: pretty;
+}
+
+/* ---- text sections: heading on the left, text on the right -------------- */
+.part {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 1rem 3rem;
+  padding-block: clamp(3.5rem, 8vw, 7rem) 0;
+}
+
+.part h2 {
+  margin: 0;
+  max-width: 13em;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.part .body { max-width: var(--measure); }
+.part p { margin: 0 0 1.1em; text-wrap: pretty; }
+.part p:last-child { margin-bottom: 0; }
+.part em { font-style: normal; font-weight: 600; }
+
+.places {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+
+.places li {
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-weight: 600;
+}
+
+/* ---- stills, each with a wall label ------------------------------------- */
+.walk {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 5rem);
+  padding-block: clamp(3rem, 7vw, 6rem) 0;
+}
+
+.piece {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15rem;
+  align-items: end;
+  gap: 1.25rem 2rem;
+  margin: 0;
+}
+
+.piece img,
+.piece video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: var(--rule);
+}
+
+.piece figcaption {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--ink);
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.piece figcaption strong {
+  display: block;
+  margin-bottom: 0.25em;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---- the route from a phone to the wall --------------------------------- */
+.route { padding-block: clamp(2.5rem, 5vw, 4rem) 0; }
+
+.route h3 {
+  margin: 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--ink);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.steps {
+  --gap: clamp(2rem, 4vw, 3.5rem);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  counter-increment: step;
+}
+
+.steps svg {
+  display: block;
+  width: min(100%, 11rem);
+  height: auto;
+  margin-bottom: 1rem;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.steps .lit { fill: var(--lamp); }       /* the photograph, followed through all four pictures */
+.steps .fine { stroke-width: 1; opacity: 0.45; }
+
+.steps strong {
+  display: block;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.steps strong::before { content: counter(step) ". "; }
+
+.steps p {
+  margin: 0.3rem 0 0;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* an arrow in the gap between one step and the next */
+.steps li:not(:last-child)::before,
+.steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 3.6rem;
+  right: calc(var(--gap) * -0.78);
+}
+
+.steps li:not(:last-child)::before {
+  width: calc(var(--gap) * 0.56);
+  border-top: 2px solid var(--ink);
+}
+
+.steps li:not(:last-child)::after {
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-top: calc(-0.3rem + 1px);
+  border-top: 2px solid var(--ink);
+  border-right: 2px solid var(--ink);
+  transform: rotate(45deg);
+}
+
+/* ---- closing ------------------------------------------------------------ */
+.closing {
+  margin-top: clamp(4rem, 9vw, 8rem);
+  padding-block: 0 3rem;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.closing p {
+  max-width: 44rem;
+  margin: 0;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--rule);
+}
+
+/* ---- narrower screens --------------------------------------------------- */
+@media (max-width: 54rem) {
+  .opening { grid-template-columns: minmax(0, 1fr); }
+  .intro { justify-self: start; max-width: var(--measure); }
+  h1 { font-size: clamp(2.75rem, 12vw, 5rem); }
+  .part { grid-template-columns: minmax(0, 1fr); }
+  .part h2 { margin-bottom: 0.4em; }
+  .piece { grid-template-columns: minmax(0, 1fr); }
+  .piece figcaption { max-width: var(--measure); }
+
+  /* the steps run down the page, picture on the left, with no arrows */
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .steps li {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    column-gap: 1.25rem;
+    align-items: start;
+    max-width: var(--measure);
+  }
+  .steps svg { grid-row: 1 / span 2; width: 100%; margin: 0; }
+  .steps strong { align-self: end; }
+  .steps li:not(:last-child)::before,
+  .steps li:not(:last-child)::after { display: none; }
+}
+
+@media (max-width: 44rem) {
+  .model .rail { grid-template-columns: minmax(0, 1fr); }
+  .model .rail fieldset + fieldset {
+    border-left: 0;
+    border-top: 1px solid rgba(244, 241, 234, 0.16);
+  }
+}
+
+@media (max-width: 40rem) {
+  /* let the live picture and the stills run edge to edge */
+  main > .model, main > .walk { padding-inline: 0; }
+  .piece figcaption { margin-inline: var(--edge); }
+  .places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .model .rail span { transition: none; }
+}
+
+@media print {
+  .rail { display: none; }
+  body { background: #fff; }
+}

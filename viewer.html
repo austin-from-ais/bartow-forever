@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Photomosaic installation viewer</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="assets/fonts/PublicSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="viewer.css">
+  <style>
+    /* the viewer on its own, filling whatever frame it is given */
+    html, body { height: 100%; }
+    body { margin: 0; display: grid; place-items: center; background: var(--plaster); }
+    .viewer { width: min(100vw, 100vh * 16 / 9); }
+  </style>
+</head>
+<body>
+  <main class="viewer" id="viewer" data-state="loading">
+    <div class="frame">
+      <img class="poster" id="poster" alt="A gallery room with a large photomosaic of a courthouse on the far wall">
+      <canvas id="stage" aria-hidden="true"></canvas>
+      <video id="clip" src="assets/loop.mp4" muted loop playsinline preload="none" hidden></video>
+      <video id="camera" muted playsinline hidden></video>
+      <p class="notice" id="notice" role="status" hidden></p>
+    </div>
+
+    <form class="rail" id="rail" aria-label="Viewer controls">
+      <fieldset>
+        <legend>View</legend>
+        <label><input type="radio" name="view" value="0" checked><span>Room</span></label>
+        <label><input type="radio" name="view" value="1"><span>Wall</span></label>
+        <label><input type="radio" name="view" value="2"><span>Detail</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Showing</legend>
+        <label><input type="radio" name="show" value="still" checked><span>Still</span></label>
+        <label><input type="radio" name="show" value="video"><span>Video</span></label>
+        <label><input type="radio" name="show" value="camera"><span>Your camera</span></label>
+      </fieldset>
+      <fieldset hidden>
+        <legend>Shape</legend>
+        <div class="options" id="shapes"></div>
+      </fieldset>
+    </form>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
